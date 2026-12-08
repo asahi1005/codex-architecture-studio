@@ -3,6 +3,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { randomBytes } = require('node:crypto');
+const {renderDiagram} = require('./lib/diagram');
 const { loadArchitecture, insideWorkspace } = require('./lib/architecture-store');
 const root = fs.realpathSync(process.argv[2] || process.cwd());
 const prefix = '/' + randomBytes(24).toString('hex') + '/';
@@ -24,8 +25,15 @@ const server = http.createServer((req,res) => {
     const route = url.pathname.slice(prefix.length);
     let html;
     if (!route || route === 'nodes') {
-      const cards = model.modules.map(m => '<article class="'+escape(m.status)+'"><h2><a href="code?id='+encodeURIComponent(m.id)+'" target="_blank" rel="noopener">'+escape(m.name)+'</a></h2><small>'+escape(m.status)+'</small><p>依賴 ← '+escape((m.dependsOn || []).join('、') || '無')+'</p></article>').join('');
-      html = route ? cards : page(model.name,'<main>'+cards+'</main><script>const main=document.querySelector("main");let last=main.innerHTML;async function refresh(){try{const r=await fetch("nodes");if(r.ok){const s=await r.text();if(last!==s){main.innerHTML=s;last=s}}}finally{setTimeout(refresh,1500)}}setTimeout(refresh,1500)</script>');
+      const diagram = renderDiagram(model,root);
+      html = route ? diagram : page(model.name,`<style>
+      main{display:block}select{background:#252b34;color:white;padding:9px;border:1px solid #657084;border-radius:8px}main p{font-size:13px;color:#b2bfcc}.scroll{overflow:auto}.canvas{position:relative;width:870px}.canvas svg{position:absolute;inset:0;pointer-events:none}.zone,.vertex{position:absolute;box-sizing:border-box;border-radius:7px}.zone{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,#20242a);color:var(--accent);padding:14px}.vertex{height:40px;display:grid;place-items:center;font:14px system-ui;text-decoration:none;border:1px solid #8195b3;background:#263544;color:#edf4ff}.missing{color:#adb4c0;border-style:dashed;background:#272b31}.vertex.hot,.vertex:hover{outline:3px solid #689cff}.canvas line{stroke:#72849b;opacity:.38}.canvas line.hot{stroke:#5794ff;opacity:1;stroke-width:2.5}.canvas.focus line:not(.hot){opacity:.12}</style>
+      <main>${diagram}</main><script>
+      const main=document.querySelector("main");let last=main.innerHTML,selected="";
+      function focusNode(id){selected=id;document.querySelector("#pick").value=id;document.querySelector(".canvas").classList.toggle("focus",id!=="");for(const el of main.querySelectorAll("[data-node],line"))el.classList.toggle("hot",[el.dataset.node,el.dataset.from,el.dataset.to].includes(id))}
+      main.onchange=e=>{if(e.target.id==="pick")focusNode(e.target.value)};
+      main.onclick=e=>{const n=e.target.closest("[data-node]");if(n)focusNode(n.dataset.node)};
+      async function refresh(){try{const r=await fetch("nodes");if(r.ok){const s=await r.text();if(last!==s){main.innerHTML=s;last=s;focusNode(selected)}}}finally{setTimeout(refresh,1500)}}setTimeout(refresh,1500)</script>`);
     } else if (route === 'code') {
       const m = model.modules.find(item => item.id === url.searchParams.get('id'));
       if (!m) return fail(404,'找不到模組');
@@ -39,7 +47,7 @@ const server = http.createServer((req,res) => {
         const stat = fs.statSync(target);
         code = stat.isFile() && stat.size <= 1024*1024 ? fs.readFileSync(target,'utf8') : '此檔案無法提供文字預覽。';
       }
-      html = page(m.name,links+'<h2>'+escape(file)+'</h2><pre><code>'+escape(code)+'</code></pre>');
+      html = page(file,links+'<p>'+escape(m.name)+'</p><pre><code>'+escape(code)+'</code></pre>');
     } else return fail(404,'找不到頁面');
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(html);
   } catch {fail(422,'無法讀取架構模型或檔案。');}
