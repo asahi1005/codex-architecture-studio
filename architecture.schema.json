@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architecture-studio.local/architecture.schema.json",
+  "title": "Architecture Studio model",
+  "type": "object",
+  "required": ["version", "name", "modules"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "files"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string" },
+          "files": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+          "dependsOn": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "status": { "enum": ["planned", "in-progress", "completed", "blocked"] },
+          "statusMode": { "enum": ["auto", "manual"] }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

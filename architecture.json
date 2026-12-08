@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "Architecture Studio",
+  "modules": [
+    {"id":"model","name":"架構模型與進度","files":["lib/architecture-store.js"],"dependsOn":[]},
+    {"id":"git","name":"Git 提交與同步","files":["lib/git-service.js"],"dependsOn":["model"]},
+    {"id":"review","name":"預覽與敏感資訊檢查","files":["lib/review.js","lib/sensitive-scan.js"],"dependsOn":["git"]},
+    {"id":"extension","name":"VS Code 側邊欄","files":["extension.js"],"dependsOn":["model","review"]},
+    {"id":"panel","name":"Codex 右側架構圖","files":["panel.js"],"dependsOn":["model"]}
+  ]
+}

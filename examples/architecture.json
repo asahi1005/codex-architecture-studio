@@ -1,0 +1,26 @@
+{
+  "$schema": "../architecture.schema.json",
+  "version": 1,
+  "name": "Example application",
+  "description": "Architecture-first example with file-derived progress.",
+  "modules": [
+    {
+      "id": "domain",
+      "name": "Domain",
+      "description": "Business rules",
+      "files": ["src/domain.js", "test/domain.test.js"],
+      "dependsOn": [],
+      "status": "planned",
+      "statusMode": "auto"
+    },
+    {
+      "id": "api",
+      "name": "API",
+      "description": "External interface",
+      "files": ["src/api.js"],
+      "dependsOn": ["domain"],
+      "status": "planned",
+      "statusMode": "auto"
+    }
+  ]
+}
