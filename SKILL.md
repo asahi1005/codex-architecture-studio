@@ -1,9 +1,11 @@
 ---
-name: architecture-studio
-description: Plan software architecture in architecture.json before implementation, then keep module files, dependencies, and progress synchronized for the Architecture Studio VS Code view. Use when starting or extending a software project with Architecture Studio.
+name: arch-studio
+description: Open the current project's interactive architecture diagram in the Codex right panel, or plan modules and dependencies in architecture.json for architecture-first development.
 ---
 
 # Architecture Studio
+
+When invoked as `$arch-studio` alone, open the current project's diagram immediately. Resolve panel.js relative to this SKILL.md and pass the target project's directory as its argument. If the model is missing, inspect the project and prepare its architecture.json first.
 
 For Codex Desktop, launch the bundled panel.js with Node, passing the absolute target project directory containing architecture.json. Keep the process running and use open_in_codex with the printed localhost URL, browser target and right placement. Module links request a separate browser tab with a read-only source view. If the user asks for an editable source tab, open the corresponding workspace file with open_in_codex using the file target.
 

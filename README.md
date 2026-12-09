@@ -1,5 +1,15 @@
 # Architecture Studio
 
+## v1.1.1
+
+Install this repository in your Codex skills directory under the folder name `arch-studio`. For a fresh installation on Windows with Git and access to this repository, run:
+
+```powershell
+git clone https://github.com/asahi1005/codex-architecture-studio.git "$env:USERPROFILE/.codex/skills/arch-studio"
+```
+
+Open a new Codex chat in the project you want to explore and enter `$arch-studio` to open its interactive diagram in the right panel.
+
 ## v1.1
 
 The Codex panel draws declared module dependencies between group borders and detected local `require` or `#include` references between files. Expand the source inventory warning to see source files missing from the architecture model.
@@ -41,7 +51,7 @@ To create an installable VSIX, run:
 
 ```powershell
 npx @vscode/vsce package
-code --install-extension .\architecture-studio-1.1.0.vsix
+code --install-extension .\architecture-studio-1.1.1.vsix
 ```
 
 Packaging downloads `@vscode/vsce`; it is intentionally not a project dependency. Running from source and tests do not require installation.
