@@ -1,5 +1,9 @@
 # Architecture Studio
 
+## v1.1
+
+The Codex panel draws declared module dependencies between group borders and detected local `require` or `#include` references between files. Expand the source inventory warning to see source files missing from the architecture model.
+
 Architecture Studio is a local-first VS Code extension for architecture-first development. A checked-in `architecture.json` is the source of truth for modules, dependencies, source files, and progress. The activity-bar view turns that model into an interactive architecture map.
 
 ## MVP capabilities
@@ -37,7 +41,7 @@ To create an installable VSIX, run:
 
 ```powershell
 npx @vscode/vsce package
-code --install-extension .\architecture-studio-0.1.0.vsix
+code --install-extension .\architecture-studio-1.1.0.vsix
 ```
 
 Packaging downloads `@vscode/vsce`; it is intentionally not a project dependency. Running from source and tests do not require installation.

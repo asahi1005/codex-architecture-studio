@@ -6,6 +6,6 @@
     {"id":"git","name":"Git 提交與同步","files":["lib/git-service.js"],"dependsOn":["model"]},
     {"id":"review","name":"預覽與敏感資訊檢查","files":["lib/review.js","lib/sensitive-scan.js"],"dependsOn":["git"]},
     {"id":"extension","name":"VS Code 側邊欄","files":["extension.js"],"dependsOn":["model","review"]},
-    {"id":"panel","name":"Codex 右側架構圖","files":["panel.js"],"dependsOn":["model"]}
+    {"id":"panel","name":"Codex 右側架構圖","files":["panel.js","lib/diagram.js","lib/source-map.js"],"dependsOn":["model"]}
   ]
 }
