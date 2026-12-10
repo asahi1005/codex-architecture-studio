@@ -2,10 +2,80 @@
   "version": 1,
   "name": "Architecture Studio",
   "modules": [
-    {"id":"model","name":"架構模型與進度","files":["lib/architecture-store.js"],"dependsOn":[]},
-    {"id":"git","name":"Git 提交與同步","files":["lib/git-service.js"],"dependsOn":["model"]},
-    {"id":"review","name":"預覽與敏感資訊檢查","files":["lib/review.js","lib/sensitive-scan.js"],"dependsOn":["git"]},
-    {"id":"extension","name":"VS Code 側邊欄","files":["extension.js"],"dependsOn":["model","review"]},
-    {"id":"panel","name":"Codex 右側架構圖","files":["panel.js","lib/diagram.js","lib/source-map.js"],"dependsOn":["model"]}
+    {
+      "id": "model",
+      "name": "架構模型與進度",
+      "files": [
+        "lib/architecture-store.js"
+      ],
+      "dependsOn": [],
+      "description": "讀取架構模型，依本機檔案更新模組進度。",
+      "fileNotes": {
+        "lib/architecture-store.js": "讀取架構模型，依本機檔案更新模組進度。"
+      }
+    },
+    {
+      "id": "git",
+      "name": "Git 提交與同步",
+      "files": [
+        "lib/git-service.js"
+      ],
+      "dependsOn": [
+        "model"
+      ],
+      "description": "整理 Git 變更、建立提交，並檢查分支同步狀態。",
+      "fileNotes": {
+        "lib/git-service.js": "整理 Git 變更、建立提交，並檢查分支同步狀態。"
+      }
+    },
+    {
+      "id": "review",
+      "name": "預覽與敏感資訊檢查",
+      "files": [
+        "lib/review.js",
+        "lib/sensitive-scan.js"
+      ],
+      "dependsOn": [
+        "git"
+      ],
+      "description": "彙整提交前要檢查的變更與風險。",
+      "fileNotes": {
+        "lib/review.js": "整理選取範圍、相依模組與待推送提交，供使用者審閱。",
+        "lib/sensitive-scan.js": "檢查檔名與內容是否含有常見憑證，並遮蔽可疑的差異內容。"
+      }
+    },
+    {
+      "id": "extension",
+      "name": "VS Code 側邊欄",
+      "files": [
+        "extension.js"
+      ],
+      "dependsOn": [
+        "model",
+        "review"
+      ],
+      "description": "在 VS Code 側邊欄顯示進度，處理開檔與提交確認。",
+      "fileNotes": {
+        "extension.js": "在 VS Code 側邊欄顯示進度，處理開檔與提交確認。"
+      }
+    },
+    {
+      "id": "panel",
+      "name": "Codex 右側架構圖",
+      "files": [
+        "panel.js",
+        "lib/diagram.js",
+        "lib/source-map.js"
+      ],
+      "dependsOn": [
+        "model"
+      ],
+      "description": "在 Codex 右側顯示可互動的架構圖與程式碼。",
+      "fileNotes": {
+        "panel.js": "提供本機架構圖頁面，並開啟使用者點選的檔案。",
+        "lib/diagram.js": "排列分區與檔案節點，把模組和檔案依賴畫成箭頭。",
+        "lib/source-map.js": "比對模型與本機原始檔，找出漏列檔案和可解析的引用。"
+      }
+    }
   ]
 }

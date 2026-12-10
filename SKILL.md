@@ -11,6 +11,8 @@ For Codex Desktop, launch the bundled panel.js with Node, passing the absolute t
 
 Design the architecture before writing implementation code. Keep the architecture useful as an implementation map rather than treating it as generated documentation.
 
+When preparing the diagram, inspect the declared source files and fill missing module descriptions and fileNotes in architecture.json. Key each file note by its exact declared path. Write one short sentence in the user's language describing its concrete responsibility. Preserve user annotations. For missing files, identify planned behavior only when the model documents it. Generate notes during preparation so hovering can display them locally.
+
 ## Architecture-first workflow
 
 1. Inspect the existing workspace and preserve its files, conventions, and Git history. Never initialize over or replace an existing project without explicit permission.

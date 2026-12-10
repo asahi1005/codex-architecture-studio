@@ -2,7 +2,7 @@
   "name": "architecture-studio",
   "displayName": "Architecture Studio",
   "description": "Interactive, file-backed architecture map for architecture-first development.",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publisher": "local",
   "license": "MIT",
   "engines": { "vscode": "^1.92.0" },

@@ -1,5 +1,9 @@
 # Architecture Studio
 
+## v1.1.2
+
+Hover over a group to see its module descriptions, or hover over a file to see its responsibility. When preparing the diagram, Codex fills missing notes from the source and preserves existing annotations. Edit a module's `description` or its path-keyed `fileNotes` in `architecture.json` to customize the text.
+
 ## v1.1.1
 
 Install this repository in your Codex skills directory under the folder name `arch-studio`. For a fresh installation on Windows with Git and access to this repository, run:
@@ -51,7 +55,7 @@ To create an installable VSIX, run:
 
 ```powershell
 npx @vscode/vsce package
-code --install-extension .\architecture-studio-1.1.1.vsix
+code --install-extension .\architecture-studio-1.1.2.vsix
 ```
 
 Packaging downloads `@vscode/vsce`; it is intentionally not a project dependency. Running from source and tests do not require installation.
