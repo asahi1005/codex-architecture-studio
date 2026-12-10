@@ -4,6 +4,7 @@
   "modules": [
     {
       "id": "model",
+      "group": "架構資料",
       "name": "架構模型與進度",
       "files": [
         "lib/architecture-store.js"
@@ -16,6 +17,7 @@
     },
     {
       "id": "git",
+      "group": "版本控制",
       "name": "Git 提交與同步",
       "files": [
         "lib/git-service.js"
@@ -30,6 +32,7 @@
     },
     {
       "id": "review",
+      "group": "版本控制",
       "name": "預覽與敏感資訊檢查",
       "files": [
         "lib/review.js",
@@ -46,6 +49,7 @@
     },
     {
       "id": "extension",
+      "group": "編輯器整合",
       "name": "VS Code 側邊欄",
       "files": [
         "extension.js"
@@ -61,6 +65,8 @@
     },
     {
       "id": "panel",
+      "group": "互動架構圖",
+      "fileStatus": {"lib/diagram.js":"in-progress"},
       "name": "Codex 右側架構圖",
       "files": [
         "panel.js",

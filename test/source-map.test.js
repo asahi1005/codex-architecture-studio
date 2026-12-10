@@ -17,4 +17,12 @@ test('distinguishes declared module edges, literal imports and unlisted source',
   assert.equal((html.match(/<line /g)||[]).length,3);
   assert.match(html,/stroke-dasharray/);
   assert.match(html,/尚未納入架構/);
+  model.modules[0].group='執行核心';
+  model.modules[0].fileStatus={'main.c':'blocked'};
+  model.fileDependencies=[{from:'main.c',to:'b.js'}];
+  const custom=renderDiagram(model,root);
+  assert.match(custom,/執行核心/);
+  assert.match(custom,/● main.c<small>受阻/);
+  assert.match(custom,/main.c → b.js \(手動宣告\)/);
+  assert.equal((custom.match(/<line /g)||[]).length,4);
 });

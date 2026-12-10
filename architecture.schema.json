@@ -9,6 +9,7 @@
     "version": { "const": 1 },
     "name": { "type": "string", "minLength": 1 },
     "description": { "type": "string" },
+    "fileDependencies": {"type":"array","items":{"type":"object","required":["from","to"],"properties":{"from":{"type":"string"},"to":{"type":"string"}},"additionalProperties":false}},
     "modules": {
       "type": "array",
       "items": {
@@ -19,6 +20,8 @@
           "name": { "type": "string", "minLength": 1 },
           "description": { "type": "string" },
           "fileNotes": { "type": "object", "additionalProperties": { "type": "string" } },
+          "group": {"type":"string","minLength":1},
+          "fileStatus": {"type":"object","additionalProperties":{"enum":["planned","in-progress","completed","blocked"]}},
           "files": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
           "dependsOn": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
           "status": { "enum": ["planned", "in-progress", "completed", "blocked"] },

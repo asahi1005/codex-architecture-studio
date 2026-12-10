@@ -30,8 +30,24 @@ const server = http.createServer((req,res) => {
       main{display:block}select{background:#252b34;color:white;padding:9px;border:1px solid #657084;border-radius:8px}main p{font-size:13px;color:#b2bfcc}.scroll{overflow:auto}.canvas{position:relative;width:870px}.canvas svg{position:absolute;inset:0;pointer-events:none}.zone,.vertex{position:absolute;box-sizing:border-box;border-radius:7px}.zone{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,#20242a);color:var(--accent);padding:14px}.vertex{height:40px;display:grid;place-items:center;font:14px system-ui;text-decoration:none;border:1px solid #8195b3;background:#263544;color:#edf4ff}.missing{color:#adb4c0;border-style:dashed;background:#272b31}.vertex.hot,.vertex:hover{outline:3px solid #689cff}.canvas line{stroke:#72849b;opacity:.38}.canvas line.hot{stroke:#5794ff;opacity:1;stroke-width:2.5}.canvas.focus line:not(.hot){opacity:.12}</style>
       <main>${diagram}</main><script>
       const main=document.querySelector("main");let last=main.innerHTML,selected="";
-      function focusNode(id){selected=id;document.querySelector("#pick").value=id;document.querySelector(".canvas").classList.toggle("focus",id!=="");for(const el of main.querySelectorAll("[data-node],line"))el.classList.toggle("hot",[el.dataset.node,el.dataset.from,el.dataset.to].includes(id))}
-      main.onchange=e=>{if(e.target.id==="pick")focusNode(e.target.value)};
+      let direction="both";
+      function focusNode(id){
+        const pick=main.querySelector("#pick");
+        pick.value=id;
+        selected=pick.value;
+        main.querySelector("#direction").value=direction;
+        const neighbors=new Set([selected]);
+        for(const edge of main.querySelectorAll("line")){
+          const {from,to}=edge.dataset;
+          const matches=Boolean(selected) && ((direction!=="in" && from===selected) || (direction!=="out" && to===selected));
+          edge.classList.toggle("hot",matches);
+          edge.style.display=selected && direction!=="both" && !matches ? "none" : "";
+          if(matches){neighbors.add(from);neighbors.add(to)}
+        }
+        for(const el of main.querySelectorAll("[data-node]"))el.classList.toggle("hot",neighbors.has(el.dataset.node));
+        main.querySelector(".canvas").classList.toggle("focus",Boolean(selected));
+      }
+      main.onchange=e=>{if(e.target.id==="direction")direction=e.target.value;focusNode(main.querySelector("#pick").value)};
       main.onclick=e=>{const n=e.target.closest("[data-node]");if(n)focusNode(n.dataset.node)};
       async function refresh(){try{const r=await fetch("nodes");if(r.ok){const s=await r.text();if(last!==s){main.innerHTML=s;last=s;focusNode(selected)}}}finally{setTimeout(refresh,1500)}}setTimeout(refresh,1500)</script>`);
     } else if (route === 'code') {

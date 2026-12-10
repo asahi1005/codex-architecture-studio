@@ -1,5 +1,9 @@
 # Architecture Studio
 
+Set the project's display title with top-level `name`. Modules sharing a `group` string appear in one named region. Set optional per-file progress using a module's `fileStatus`, e.g. `{"src/worker.c":"in-progress"}`. Supported values are `planned`, `in-progress`, `blocked` and `completed`. The presence symbol is checked independently against disk.
+
+For file relationships that static analysis cannot resolve, add top-level `fileDependencies`, e.g. `[{"from":"src/worker.c","to":"include/queue.h"}]`. Both paths must be declared. Select a file and choose incoming or outgoing links to isolate its immediate neighbors.
+
 ## v1.1.2
 
 Hover over a group to see its module descriptions, or hover over a file to see its responsibility. When preparing the diagram, Codex fills missing notes from the source and preserves existing annotations. Edit a module's `description` or its path-keyed `fileNotes` in `architecture.json` to customize the text.
